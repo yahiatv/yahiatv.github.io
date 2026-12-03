@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Yahia TV — Smart TV WebOS (1920x1080)</title>
+  <meta name="description" content="Yahia TV par GHD INTERACTIVE STUDIO (com.ghdinteractivestudio.yahiatv) — Web App OTT optimisée pour navigateur LG webOS 1920x1080.">
+  <meta name="application-name" content="Yahia TV">
+  <meta name="apple-mobile-web-app-title" content="Yahia TV">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#07090E">
+  <meta name="msapplication-TileColor" content="#07090E">
+  <meta name="msapplication-TileImage" content="largeIcon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="largeIcon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="largeIcon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" defer></script>
+</head>
+<body>
+  <div class="tv-app-shell" data-app-id="com.ghdinteractivestudio.yahiatv" data-vendor="GHD INTERACTIVE STUDIO">
+    <!-- Barre de navigation haute Smart TV -->
+    <header class="tv-topbar">
+      <div class="tv-brand">
+        <img src="icon.png" alt="Logo Yahia TV" class="tv-brand-logo">
+        <div class="tv-brand-meta">
+          <span class="tv-brand-title">Yahia TV</span>
+          <span class="tv-brand-sub">webOS TV • GHD INTERACTIVE STUDIO</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Smart TV" class="tv-nav-pills">
+        <button type="button" class="tv-nav-btn tv-focusable is-active" data-tab="home">Accueil</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="live">Live TV</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="movies">Films</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="series">Séries</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="docs">Docs</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="platforms">Plateformes</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="search">Recherche</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="library">Ma Liste</button>
+      </nav>
+
+      <div class="tv-top-actions">
+        <button id="open-webos-pin-btn" type="button" class="tv-icon-pill tv-icon-pill--webos tv-focusable">
+          <span>+ Icône webOS</span>
+        </button>
+        <button id="open-settings-btn" type="button" class="tv-icon-pill tv-focusable">
+          <span>⚙ Paramètres</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Zone de contenu principale scrollable 1920x1080 -->
+    <main id="tv-workspace" class="tv-workspace" tabindex="-1"></main>
+
+    <!-- Indicateur discret télécommande webOS -->
+    <div aria-hidden="true" class="tv-remote-hint-bar">
+      <span><span class="tv-kbd">◀ ▲ ▼ ▶</span> Naviguer</span>
+      <span><span class="tv-kbd">OK</span> Ouvrir</span>
+      <span><span class="tv-kbd">RETOUR</span> Fermer</span>
+      <span><span class="tv-kbd">CH +/-</span> Zapper</span>
+    </div>
+  </div>
+
+  <!-- Lecteur plein écran 1920x1080 -->
+  <section id="tv-player-overlay" class="tv-player-overlay is-hidden" aria-label="Lecteur vidéo Yahia TV">
+    <video id="tv-video-el" class="tv-video-element" playsinline autoplay></video>
+    <div id="tv-player-hud" class="tv-player-hud">
+      <div class="tv-player-top">
+        <div class="tv-player-title-wrap">
+          <h2 id="player-title" class="tv-player-title">Yahia TV</h2>
+          <span id="player-subtitle" class="tv-player-subtitle">Streaming OTT</span>
+        </div>
+        <button id="player-back-btn" type="button" class="tv-btn-secondary tv-focusable">← Retour</button>
+      </div>
+
+      <div id="player-status" class="tv-player-status-banner is-hidden"></div>
+
+      <div class="tv-player-bottom">
+        <div class="tv-seek-row">
+          <div id="player-seek-track" class="tv-seek-track">
+            <div id="player-seek-fill" class="tv-seek-fill"></div>
+          </div>
+          <span id="player-time" style="font-size:15px;font-weight:700;min-width:110px;text-align:right;">--:--</span>
+        </div>
+        <div class="tv-player-controls">
+          <div class="tv-player-btn-group">
+            <button id="player-play-btn" type="button" class="tv-btn-primary tv-focusable">⏸ Pause</button>
+            <button id="player-rw-btn" type="button" class="tv-btn-secondary tv-focusable">↺ -10s</button>
+            <button id="player-ff-btn" type="button" class="tv-btn-secondary tv-focusable">+10s ↻</button>
+            <button id="player-prev-ch-btn" type="button" class="tv-btn-secondary tv-focusable">CH -</button>
+            <button id="player-next-ch-btn" type="button" class="tv-btn-secondary tv-focusable">CH +</button>
+          </div>
+          <div class="tv-player-btn-group">
+            <button id="player-source-btn" type="button" class="tv-btn-secondary tv-focusable">Source 1</button>
+            <button id="player-mute-btn" type="button" class="tv-btn-secondary tv-focusable">Son activé</button>
+            <button id="player-fs-btn" type="button" class="tv-btn-secondary tv-focusable">Plein écran</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Fiche Détails / Épisodes -->
+  <div id="detail-modal" class="tv-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Détails du média">
+    <div id="detail-modal-content" class="tv-modal-card"></div>
+  </div>
+
+  <!-- Modal : Ajouter l'icône sur l'écran d'accueil LG webOS -->
+  <div id="webos-pin-modal" class="tv-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Ajouter l'icône sur l'accueil LG webOS">
+    <div class="tv-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <img src="icon.png" alt="Icône Yahia TV" style="width:64px;height:64px;border-radius:16px;">
+          <div>
+            <span class="tv-badge tv-badge--lime">LG webOS Launcher • Icône Officielle</span>
+            <h2 style="font-size:28px;font-weight:800;margin-top:6px;">Ajouter Yahia TV aux applications de votre TV LG</h2>
+          </div>
+        </div>
+        <button type="button" class="tv-btn-secondary tv-focusable" data-action="close-modals">Fermer</button>
+      </div>
+
+      <p style="font-size:17px;line-height:1.5;color:#CBD5E1;">
+        Cette application web déclare les métadonnées officielles (<code style="color:#C7F36B;">manifest.webmanifest</code> + <code style="color:#C7F36B;">appinfo.json</code> pour <code style="color:#C7F36B;">com.ghdinteractivestudio.yahiatv</code>) afin d’afficher son icône directement sur votre barre d’accueil LG webOS :
+      </p>
+
+      <div class="tv-step-list">
+        <div class="tv-step-card">
+          <span class="tv-badge tv-badge--lime" style="align-self:flex-start;">Étape 1</span>
+          <strong style="font-size:18px;">Ouvrir le lien direct sur LG webOS</strong>
+          <p style="font-size:15px;color:#CBD5E1;">Dans le <strong>Navigateur Web</strong> intégré de votre TV LG, accédez à : <br><strong style="color:#C7F36B;">https://yahiatv.github.io/tv/</strong></p>
+        </div>
+        <div class="tv-step-card">
+          <span class="tv-badge tv-badge--lime" style="align-self:flex-start;">Étape 2</span>
+          <strong style="font-size:18px;">Épingler à l’écran d’accueil</strong>
+          <p style="font-size:15px;color:#CBD5E1;">Pointez avec la Magic Remote sur le menu <strong>⋮</strong> (en haut à droite du navigateur LG) ou l’icône <strong>★</strong>, puis cliquez sur <strong>« Épingler à l’accueil » / « Add to Home »</strong>.</p>
+        </div>
+        <div class="tv-step-card">
+          <span class="tv-badge tv-badge--lime" style="align-self:flex-start;">Étape 3</span>
+          <strong style="font-size:18px;">Lancement 1 clic (1920x1080)</strong>
+          <p style="font-size:15px;color:#CBD5E1;">La tuile <strong>Yahia TV</strong> apparaît parmi vos applications installées sur le ruban webOS. Compatible aussi avec <code style="color:#C7F36B;">ares-package</code> (<code style="color:#C7F36B;">appinfo.json</code> inclus).</p>
+        </div>
+      </div>
+
+      <div class="tv-hero-actions" style="flex-wrap:wrap;">
+        <button type="button" class="tv-btn-primary tv-focusable" data-action="copy-webos-url">Copier le lien https://yahiatv.github.io/tv/</button>
+        <a href="../download.html" class="tv-btn-secondary tv-focusable" style="text-decoration:none;">Version Android TV (APK)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Paramètres -->
+  <div id="settings-modal" class="tv-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Paramètres Yahia TV webOS">
+    <div class="tv-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+        <div>
+          <h2 style="font-size:28px;font-weight:800;">Paramètres — Yahia TV webOS</h2>
+          <p style="font-size:14px;color:#94A3B8;margin-top:4px;">ID : com.ghdinteractivestudio.yahiatv • Éditeur : GHD INTERACTIVE STUDIO • Version : 1.6.23</p>
+        </div>
+        <button type="button" class="tv-btn-secondary tv-focusable" data-action="close-modals">Fermer</button>
+      </div>
+
+      <div style="padding:18px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:14px;color:#94A3B8;">État du pont Yahia TV (Cloudflare Bridge)</span>
+        <strong id="settings-bridge-status" style="font-size:17px;">Vérification…</strong>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <label for="custom-proxy-input" style="font-size:15px;font-weight:600;color:#CBD5E1;">Passerelle CORS optionnelle (Cloudflare Worker /proxy?url=)</label>
+        <div class="tv-search-bar" style="max-width:100%;">
+          <input id="custom-proxy-input" type="url" class="tv-search-input tv-focusable" placeholder="https://votre-worker.workers.dev/proxy?url=">
+          <button type="button" class="tv-btn-primary tv-focusable" data-action="save-proxy">Enregistrer</button>
+        </div>
+      </div>
+
+      <div class="tv-hero-actions">
+        <button type="button" class="tv-btn-secondary tv-focusable" data-action="clear-storage">Vider favoris &amp; historique</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tv-toast" class="tv-toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script src="providers.js"></script>
+  <script src="player.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

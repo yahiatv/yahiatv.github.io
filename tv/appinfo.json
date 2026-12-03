@@ -1,0 +1,16 @@
+{
+  "id": "com.ghdinteractivestudio.yahiatv",
+  "version": "1.6.23",
+  "vendor": "GHD INTERACTIVE STUDIO",
+  "type": "web",
+  "main": "index.html",
+  "title": "Yahia TV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#07090E",
+  "iconColor": "#C7F36B",
+  "resolution": "1920x1080",
+  "handlesRelaunch": true,
+  "supportsAudioGuidance": true,
+  "disableBackHistoryAPI": true
+}
