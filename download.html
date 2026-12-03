@@ -97,13 +97,33 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .tv-curved { transform: none; }
+      .downloader-marquee {
+        overflow-x: auto;
+      }
+      .downloader-marquee-track {
+        animation: none;
+      }
+    }
+    @keyframes downloader-marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .downloader-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: downloader-marquee 28s linear infinite;
+    }
+    .downloader-marquee:hover .downloader-marquee-track,
+    .downloader-marquee:focus-within .downloader-marquee-track {
+      animation-play-state: paused;
     }
   </style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary min-h-screen flex flex-col">
 
   <!-- Barre de navigation -->
-  <header class="sticky top-0 z-50 w-full border-b border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md">
+  <header class="sticky top-0 z-50 w-full border-b border-[#C7F36B]/30 bg-dark-surface/85 backdrop-blur-md">
     <nav aria-label="Navigation principale" class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
       <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded-lg">
         <img src="assets/logo-rounded.png" alt="Logo Yahia TV" class="w-10 h-10 rounded object-contain">
@@ -124,6 +144,69 @@
         </a>
       </div>
     </nav>
+
+    <!-- Barre passante horizontale Downloader sous la barre de navigation (couleur verte de l'icône #C7F36B) -->
+    <div id="downloader-ticker-bar" role="region" aria-label="Code et lien Downloader pour Android TV" class="downloader-marquee w-full overflow-hidden border-t border-[#C7F36B]/25 bg-gradient-to-r from-[#0F1E12] via-[#18311E] to-[#0F1E12]">
+      <div class="downloader-marquee-track py-2">
+        <div class="flex items-center gap-6 px-4 shrink-0">
+          <div class="inline-flex items-center gap-2 whitespace-nowrap text-label-sm">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B]/15 border border-[#C7F36B]/45 text-[#C7F36B] font-semibold">
+              <span class="material-symbols-outlined text-[14px] text-[#C7F36B]" aria-hidden="true">tv</span>
+              <span>Downloader Android TV</span>
+            </span>
+            <span class="text-[#DDF7A8]">Code :</span>
+            <button type="button" data-copy-downloader="9622344" title="Copier le code Downloader 9622344" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B] text-[#0B0D18] hover:brightness-110 font-mono font-extrabold tracking-wider transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7F36B]">
+              <span class="copy-feedback-label">9622344</span>
+              <span class="material-symbols-outlined text-[13px] text-[#0B0D18]" aria-hidden="true">content_copy</span>
+            </button>
+            <span class="text-[#C7F36B]/50" aria-hidden="true">•</span>
+            <span class="text-[#DDF7A8]">Lien direct :</span>
+            <a href="http://aftv.news/9622344" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B]/15 border border-[#C7F36B]/45 text-[#C7F36B] hover:bg-[#C7F36B]/25 font-semibold underline decoration-[#C7F36B]/70 underline-offset-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7F36B]">
+              <span>http://aftv.news/9622344</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+          <span class="text-[#C7F36B]/40" aria-hidden="true">|</span>
+          <div class="inline-flex items-center gap-2 whitespace-nowrap text-label-sm">
+            <span class="text-[#C7F36B] font-semibold">Installation rapide Fire TV / Google TV</span>
+            <span class="text-[#DDF7A8]">Saisissez</span>
+            <span class="px-2 py-0.5 rounded bg-[#0B0D18]/80 border border-[#C7F36B]/45 font-mono font-bold text-[#C7F36B]">9622344</span>
+            <span class="text-[#DDF7A8]">dans l’app Downloader ou ouvrez</span>
+            <a href="http://aftv.news/9622344" target="_blank" rel="noopener noreferrer" class="text-[#C7F36B] font-semibold underline hover:text-dark-on-surface transition-colors">http://aftv.news/9622344</a>
+          </div>
+          <span class="text-[#C7F36B]/40" aria-hidden="true">|</span>
+        </div>
+
+        <div aria-hidden="true" class="flex items-center gap-6 px-4 shrink-0">
+          <div class="inline-flex items-center gap-2 whitespace-nowrap text-label-sm">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B]/15 border border-[#C7F36B]/45 text-[#C7F36B] font-semibold">
+              <span class="material-symbols-outlined text-[14px] text-[#C7F36B]">tv</span>
+              <span>Downloader Android TV</span>
+            </span>
+            <span class="text-[#DDF7A8]">Code :</span>
+            <button type="button" tabindex="-1" data-copy-downloader="9622344" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B] text-[#0B0D18] hover:brightness-110 font-mono font-extrabold tracking-wider transition-all">
+              <span class="copy-feedback-label">9622344</span>
+              <span class="material-symbols-outlined text-[13px] text-[#0B0D18]">content_copy</span>
+            </button>
+            <span class="text-[#C7F36B]/50">•</span>
+            <span class="text-[#DDF7A8]">Lien direct :</span>
+            <a href="http://aftv.news/9622344" tabindex="-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7F36B]/15 border border-[#C7F36B]/45 text-[#C7F36B] hover:bg-[#C7F36B]/25 font-semibold underline decoration-[#C7F36B]/70 underline-offset-2 transition-colors">
+              <span>http://aftv.news/9622344</span>
+              <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+            </a>
+          </div>
+          <span class="text-[#C7F36B]/40">|</span>
+          <div class="inline-flex items-center gap-2 whitespace-nowrap text-label-sm">
+            <span class="text-[#C7F36B] font-semibold">Installation rapide Fire TV / Google TV</span>
+            <span class="text-[#DDF7A8]">Saisissez</span>
+            <span class="px-2 py-0.5 rounded bg-[#0B0D18]/80 border border-[#C7F36B]/45 font-mono font-bold text-[#C7F36B]">9622344</span>
+            <span class="text-[#DDF7A8]">dans l’app Downloader ou ouvrez</span>
+            <a href="http://aftv.news/9622344" tabindex="-1" target="_blank" rel="noopener noreferrer" class="text-[#C7F36B] font-semibold underline hover:text-dark-on-surface transition-colors">http://aftv.news/9622344</a>
+          </div>
+          <span class="text-[#C7F36B]/40">|</span>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main class="relative flex-1 overflow-hidden py-section lg:py-20">
@@ -321,6 +404,7 @@
     (function () {
       if (globalThis.YahiaReleases) {
         globalThis.YahiaReleases.hydrateReleaseLinks();
+        globalThis.YahiaReleases.initDownloaderCopyHandlers();
       }
       const feedback = document.getElementById('download-feedback');
       const feedbackText = document.getElementById('download-feedback-text');

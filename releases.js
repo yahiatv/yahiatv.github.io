@@ -223,6 +223,34 @@
     return release;
   }
 
+  function initDownloaderCopyHandlers() {
+    if (typeof document === 'undefined') return;
+    const buttons = document.querySelectorAll('[data-copy-downloader]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.copyBound === 'true') return;
+      btn.dataset.copyBound = 'true';
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy-downloader') || '9622344';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+          }
+        } catch (_) {
+          // Clipboard permission may be restricted on some TV browsers
+        }
+        const label = btn.querySelector('.copy-feedback-label');
+        if (label) {
+          const original = label.dataset.originalText || label.textContent;
+          label.dataset.originalText = original;
+          label.textContent = `Copié : ${code}`;
+          setTimeout(() => {
+            label.textContent = original;
+          }, 1800);
+        }
+      });
+    });
+  }
+
   return {
     RELEASES_REPO,
     LATEST_API_URL,
@@ -238,5 +266,6 @@
     parseReleasePayload,
     fetchLatestRelease,
     hydrateReleaseLinks,
+    initDownloaderCopyHandlers,
   };
 });

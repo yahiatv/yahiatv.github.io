@@ -226,8 +226,20 @@ test('HTML pages have zero broken local links, zero Stitch remote artifacts, and
     assert.ok(idsByFile.get('download.html').has(reqId), `download.html missing #${reqId}`);
   }
 
-  for (const reqId of ['live-version-badge', 'all-releases-link']) {
+  for (const reqId of ['live-version-badge', 'all-releases-link', 'downloader-ticker-bar']) {
     assert.ok(idsByFile.get('index.html').has(reqId), `index.html missing #${reqId}`);
+  }
+  assert.ok(idsByFile.get('download.html').has('downloader-ticker-bar'), 'download.html missing #downloader-ticker-bar');
+
+  for (const page of ['index.html', 'download.html']) {
+    const html = fileContents.get(page);
+    const navCloseIdx = html.indexOf('</nav>');
+    const tickerIdx = html.indexOf('id="downloader-ticker-bar"');
+    assert.ok(navCloseIdx !== -1 && tickerIdx > navCloseIdx, `${page} must place #downloader-ticker-bar below </nav>`);
+    assert.ok(html.includes('9622344'), `${page} must include Downloader code 9622344`);
+    assert.ok(html.includes('http://aftv.news/9622344'), `${page} must include Downloader link http://aftv.news/9622344`);
+    assert.ok(html.includes('#C7F36B'), `${page} must use icon green accent #C7F36B on ticker bar`);
+    assert.ok(html.includes('downloader-marquee-track'), `${page} must configure horizontal marquee scrolling`);
   }
 });
 
