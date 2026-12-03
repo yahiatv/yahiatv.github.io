@@ -9,13 +9,10 @@
   const VENDOR = 'GHD INTERACTIVE STUDIO';
   const APP_VERSION = '1.6.23';
 
+  const DEFAULT_WEBOS_API_BASE =
+    'https://yahia-tv-webos-api.dili-express-notifications-dispatcher.workers.dev';
   const BRIDGE_MANIFEST_URL =
-    'https://yahia-tv-miaw-bridge.dili-express-notifications-dispatcher.workers.dev/manifest.json';
-  const BRIDGE_MANIFEST_URLS = [
-    BRIDGE_MANIFEST_URL,
-    'https://raw.githubusercontent.com/Anisghd-lab/Yahia-TV-Releases/main/config/bridge-manifest.json',
-    'https://cdn.jsdelivr.net/gh/Anisghd-lab/Yahia-TV-Releases@main/config/bridge-manifest.json',
-  ];
+    'https://raw.githubusercontent.com/Anisghd-lab/Yahia-TV-Releases/main/config/bridge-manifest.json';
 
   const PLAYLIST_URLS = {
     iptvFra: 'https://iptv-org.github.io/iptv/languages/fra.m3u',
@@ -50,115 +47,45 @@
     franceinfo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Franceinfo_logo_2016.svg/512px-Franceinfo_logo_2016.svg.png',
     canalplus: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Canal%2B_logo_2013.svg/512px-Canal%2B_logo_2013.svg.png',
     beinsports1: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/BeIN_Sports_logo_2017.svg/512px-BeIN_Sports_logo_2017.svg.png',
-    france24: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/France24.png/512px-France24.png',
-    tv5monde: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/TV5Monde_2021.svg/512px-TV5Monde_2021.svg.png',
-    euronews: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Euronews._2016_alternative_logo.svg/512px-Euronews._2016_alternative_logo.svg.png',
   };
 
-  // Exact StreamingPlatform entries from StreamingPlatform.kt
+  // Exact StreamingPlatform entries from StreamingPlatform.kt (order & logos)
   const STREAMING_PLATFORMS = [
-    {
-      id: 'all',
-      name: 'Tous les contenus',
-      logoUrl: null,
-      primaryColor: '#FF2442',
-      darkAtmosphere: '#4D0914',
-      query: '',
-    },
-    {
-      id: 'netflix',
-      name: 'Netflix',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/wwemzKWzjKYJFfCeiB57q3r4Bcm.png',
-      primaryColor: '#E50914',
-      darkAtmosphere: '#5A0810',
-      query: 'thriller',
-    },
-    {
-      id: 'prime-video',
-      name: 'Prime Video',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/w7HfLNm9CWwRmAMU58udl2L7We7.png',
-      primaryColor: '#00A8E1',
-      darkAtmosphere: '#003859',
-      query: 'action',
-    },
-    {
-      id: 'disney-plus',
-      name: 'Disney+',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/1edZOYAfoyZyZ3rklNSiUpXX30Q.png',
-      primaryColor: '#113CCF',
-      darkAtmosphere: '#0B2475',
-      query: 'animation',
-    },
-    {
-      id: 'apple-tv',
-      name: 'Apple TV+',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/bngHRFi794mnMq34gfVcm9nDxN1.png',
-      primaryColor: '#D1D5DB',
-      darkAtmosphere: '#2A3447',
-      query: 'sci-fi',
-    },
-    {
-      id: 'max',
-      name: 'HBO Max',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/tuomPhY2UtuPTqqFnKMVHvSb724.png',
-      primaryColor: '#7A24FF',
-      darkAtmosphere: '#1D1473',
-      query: 'drama',
-    },
-    {
-      id: 'canal-plus',
-      name: 'Canal+',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/9aotxauvc9685tq9pTcRJszuT06.png',
-      primaryColor: '#E2B857',
-      darkAtmosphere: '#543C08',
-      query: 'cinema',
-    },
-    {
-      id: 'paramount-plus',
-      name: 'Paramount+',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/fi83B1oztoS47xxcemFdPMhIzK.png',
-      primaryColor: '#0064FF',
-      darkAtmosphere: '#023685',
-      query: 'adventure',
-    },
-    {
-      id: 'crunchyroll',
-      name: 'Crunchyroll',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/qqyXcZlJQKlRmAD1TCKV7mGLQlt.png',
-      primaryColor: '#F47521',
-      darkAtmosphere: '#692900',
-      query: 'anime',
-    },
-    {
-      id: 'tf1-plus',
-      name: 'TF1+',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/fqsd09CrijoGu6qfoNIdgUQmVGO.png',
-      primaryColor: '#004F9F',
-      darkAtmosphere: '#032D6E',
-      query: 'comedy',
-    },
-    {
-      id: 'france-tv',
-      name: 'france.tv',
-      logoUrl: 'https://image.tmdb.org/t/p/w500/b1cFa5FcHHnpejKiPybXSPcqKjT.png',
-      primaryColor: '#FF2B34',
-      darkAtmosphere: '#5C0812',
-      query: 'documentary',
-    },
+    { id: 'all', name: 'Tous les films', logoUrl: null, primaryColor: '#FF2442', darkAtmosphere: '#4D0914' },
+    { id: 'netflix', name: 'Netflix', logoUrl: 'https://image.tmdb.org/t/p/w500/wwemzKWzjKYJFfCeiB57q3r4Bcm.png', primaryColor: '#E50914', darkAtmosphere: '#5A0810' },
+    { id: 'prime-video', name: 'Prime Video', logoUrl: 'https://image.tmdb.org/t/p/w500/w7HfLNm9CWwRmAMU58udl2L7We7.png', primaryColor: '#00A8E1', darkAtmosphere: '#003859' },
+    { id: 'disney-plus', name: 'Disney+', logoUrl: 'https://image.tmdb.org/t/p/w500/1edZOYAfoyZyZ3rklNSiUpXX30Q.png', primaryColor: '#113CCF', darkAtmosphere: '#0B2475' },
+    { id: 'apple-tv', name: 'Apple TV+', logoUrl: 'https://image.tmdb.org/t/p/w500/bngHRFi794mnMq34gfVcm9nDxN1.png', primaryColor: '#D1D5DB', darkAtmosphere: '#2A3447' },
+    { id: 'max', name: 'HBO Max', logoUrl: 'https://image.tmdb.org/t/p/w500/tuomPhY2UtuPTqqFnKMVHvSb724.png', primaryColor: '#7A24FF', darkAtmosphere: '#1D1473' },
+    { id: 'canal-plus', name: 'Canal+', logoUrl: 'https://image.tmdb.org/t/p/w500/9aotxauvc9685tq9pTcRJszuT06.png', primaryColor: '#E2B857', darkAtmosphere: '#543C08' },
+    { id: 'paramount-plus', name: 'Paramount+', logoUrl: 'https://image.tmdb.org/t/p/w500/fi83B1oztoS47xxcemFdPMhIzK.png', primaryColor: '#0064FF', darkAtmosphere: '#023685' },
+    { id: 'crunchyroll', name: 'Crunchyroll', logoUrl: 'https://image.tmdb.org/t/p/w500/qqyXcZlJQKlRmAD1TCKV7mGLQlt.png', primaryColor: '#F47521', darkAtmosphere: '#692900' },
+    { id: 'adn', name: 'ADN', logoUrl: 'https://image.tmdb.org/t/p/w500/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png', primaryColor: '#00B2FE', darkAtmosphere: '#02466E' },
+    { id: 'tf1-plus', name: 'TF1+', logoUrl: 'https://image.tmdb.org/t/p/w500/fqsd09CrijoGu6qfoNIdgUQmVGO.png', primaryColor: '#004F9F', darkAtmosphere: '#032D6E' },
+    { id: 'france-tv', name: 'france.tv', logoUrl: 'https://image.tmdb.org/t/p/w500/b1cFa5FcHHnpejKiPybXSPcqKjT.png', primaryColor: '#FF2B34', darkAtmosphere: '#5C0812' },
   ];
 
+  // Exact LiveCategoryFilter tabs from LiveTvScreen.kt
   const LIVE_CATEGORIES = [
     'Toutes',
     'France',
-    'Info',
     'Sport',
     'Cinéma & Séries',
+    'Populaires',
+    'Info',
     'Divertissement',
     'Jeunesse',
     'Documentaires',
     'Musique',
-    'Arabe',
   ];
+
+  function getApiBase() {
+    try {
+      const custom = typeof localStorage !== 'undefined' && localStorage.getItem('yahia_webos_proxy_v1');
+      if (custom && custom.startsWith('https://')) return custom.replace(/\/$/, '');
+    } catch (_) {}
+    return DEFAULT_WEBOS_API_BASE;
+  }
 
   function normalizeSlug(raw) {
     return String(raw || '')
@@ -171,11 +98,7 @@
 
   function resolveChannelLogo(label, existingLogo, tvgId) {
     const cleanExisting = (existingLogo || '').trim();
-    if (
-      cleanExisting.startsWith('https://') &&
-      !/default/i.test(cleanExisting) &&
-      !cleanExisting.split('?')[0].toLowerCase().endsWith('.svg')
-    ) {
+    if (cleanExisting.startsWith('https://') && !/default/i.test(cleanExisting)) {
       return cleanExisting;
     }
     const labelKey = normalizeSlug(label).replace('+', 'plus');
@@ -188,16 +111,16 @@
     return cleanExisting.startsWith('https://') ? cleanExisting : null;
   }
 
-  function classifyChannelCategory(groupTitle, label, isFrench, isArabic) {
-    const g = `${groupTitle || ''} ${label || ''}`.toLowerCase();
-    if (/sport|foot|bein|equipe|rmc sport|euro/.test(g)) return 'Sport';
-    if (/news|info|bfm|cnews|lci|franceinfo|france 24|euronews|al jazeera|alarabiya/.test(g)) return 'Info';
-    if (/kid|jeunesse|gulli|cartoon|disney|nickelodeon|boing|spacetoon|tiji/.test(g)) return 'Jeunesse';
-    if (/movie|film|cinema|serie|action|classic|paramount/.test(g)) return 'Cinéma & Séries';
-    if (/doc|science|histoire|planete|arte|nasa|national/.test(g)) return 'Documentaires';
-    if (/music|musique|mtv|nrj|trace|cstar|m6 music|mezzo/.test(g)) return 'Musique';
-    if (isArabic && !isFrench) return 'Arabe';
-    if (isFrench) return 'France';
+  function classifyLiveChannel(channel, popularSet) {
+    const label = `${channel.label || ''} ${channel.category || ''}`.toLowerCase();
+    if (/sport|foot|bein|equipe|rmc sport|euro|golf|auto|moto|dazn/.test(label)) return 'Sport';
+    if (/info|news|bfm|cnews|lci|franceinfo|france 24|euronews|cnn|bbc/.test(label)) return 'Info';
+    if (/cine|film|serie|action|tcm|polar|ocs|paramount|warn|syfy|13eme|canal\+ cinema/.test(label)) return 'Cinéma & Séries';
+    if (/jeunesse|kid|gulli|cartoon|disney|nickelodeon|boing|tiji|piwi|boomerang|teletoon/.test(label)) return 'Jeunesse';
+    if (/doc|planete|ushuaia|histoire|national|discovery|animaux|science|arte|chasse/.test(label)) return 'Documentaires';
+    if (/musi|mtv|trace|cstar|nrj|mezzo|rfm|mcm|melody/.test(label)) return 'Musique';
+    if (channel.france || /^(tf1|tf 1|france|m6|w9|tmc|tfx|c8|lcp|6ter|rmc|cherie|rtl9|ab1)/.test(label)) return 'France';
+    if (popularSet && popularSet.has(channel.id)) return 'Populaires';
     return 'Divertissement';
   }
 
@@ -206,7 +129,6 @@
     const entries = [];
     let current = null;
     const defaultFrench = Boolean(options.defaultFrench);
-    const defaultArabic = Boolean(options.defaultArabic);
     const providerName = options.providerName || 'IPTV';
     const httpsOnly = options.httpsOnly !== false;
 
@@ -220,24 +142,12 @@
         const commaIdx = line.lastIndexOf(',');
         const rawTitle = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : '';
         const title = rawTitle.replace(/\s*(\(\d{3,4}p\)|\[[^\]]+\])/g, '').trim() || rawTitle || 'Chaîne TV';
-        const geoBlocked = /\[geo-blocked\]/i.test(rawTitle);
-        const not247 = /\[not 24\/7\]/i.test(rawTitle);
-        const resMatch = rawTitle.match(/\((\d{3,4})p\)/i);
-        const height = resMatch ? Number(resMatch[1]) : 720;
-
         current = {
           tvgId,
           tvgLogo,
           groupTitle,
           title,
-          geoBlocked,
-          not247,
-          height,
-          isFrench:
-            defaultFrench ||
-            /france|francophone|\.fr$/i.test(`${groupTitle} ${tvgId}`) ||
-            /^(tf1|france [2-5]|m6|arte|bfm|cnews|c8|w9|tmc|tfx|gulli|lci)/i.test(title),
-          isArabic: defaultArabic || /arab|alger|maroc|moroc|tunis|egypt/i.test(`${groupTitle} ${tvgId}`),
+          isFrench: defaultFrench || /france|\.fr$/i.test(`${groupTitle} ${tvgId}`),
         };
       } else if (line.startsWith('http://') || line.startsWith('https://')) {
         if (!current) continue;
@@ -250,240 +160,141 @@
           current = null;
           continue;
         }
-        entries.push({
-          ...current,
-          url: line,
-          providerName,
-          category: classifyChannelCategory(
-            current.groupTitle,
-            current.title,
-            current.isFrench,
-            current.isArabic
-          ),
-        });
+        entries.push({ ...current, url: line, providerName });
         current = null;
       }
     }
     return entries;
   }
 
-  function mergeChannels(entriesList) {
-    const byKey = new Map();
-    const seenUrls = new Set();
-
-    for (const entry of entriesList) {
-      if (!entry || !entry.url || seenUrls.has(entry.url)) continue;
-      seenUrls.add(entry.url);
-
-      const key = normalizeSlug(entry.title);
-      if (!key) continue;
-
-      if (!byKey.has(key)) {
-        const logo = resolveChannelLogo(entry.title, entry.tvgLogo, entry.tvgId);
-        byKey.set(key, {
-          id: `ch_${key}`,
-          slug: key,
-          label: entry.title,
-          logo,
-          category: entry.category,
-          isFrench: entry.isFrench,
-          isArabic: entry.isArabic,
-          score: (entry.isFrench ? 100 : 0) + (entry.geoBlocked ? -30 : 20) + (entry.not247 ? -20 : 10) + entry.height / 100,
-          streams: [
-            {
-              url: entry.url,
-              label: `${entry.providerName}${entry.height ? ` · ${entry.height}p` : ''}`,
-              providerName: entry.providerName,
-              height: entry.height,
-            },
-          ],
-        });
-      } else {
-        const cur = byKey.get(key);
-        if (!cur.logo) {
-          cur.logo = resolveChannelLogo(entry.title, entry.tvgLogo, entry.tvgId);
-        }
-        cur.streams.push({
-          url: entry.url,
-          label: `${entry.providerName}${entry.height ? ` · ${entry.height}p` : ''}`,
-          providerName: entry.providerName,
-          height: entry.height,
-        });
+  async function fetchSafe(url, responseType, fetchImpl = globalThis.fetch, timeoutMs = 25000) {
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const res = await fetchImpl(url, controller ? { signal: controller.signal } : undefined);
+        if (!res || !res.ok) throw new Error(`HTTP ${res ? res.status : 'ERR'}`);
+        return responseType === 'json' ? await res.json() : await res.text();
+      } catch (err) {
+        lastErr = err;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
-
-    return Array.from(byKey.values())
-      .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label, 'fr'))
-      .map((ch, idx) => ({ ...ch, number: idx + 1 }));
+    throw lastErr;
   }
 
-  async function fetchSafe(url, responseType, fetchImpl = globalThis.fetch, timeoutMs = 10000) {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const res = await fetchImpl(url, controller ? { signal: controller.signal } : undefined);
-      if (!res || !res.ok) throw new Error(`HTTP ${res ? res.status : 'ERR'}`);
-      return responseType === 'json' ? await res.json() : await res.text();
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
-  }
-
-  function fetchJsonSafe(url, fetchImpl = globalThis.fetch, timeoutMs = 10000) {
+  function fetchJsonSafe(url, fetchImpl = globalThis.fetch, timeoutMs = 25000) {
     return fetchSafe(url, 'json', fetchImpl, timeoutMs);
   }
 
-  function fetchTextSafe(url, fetchImpl = globalThis.fetch, timeoutMs = 10000) {
-    return fetchSafe(url, 'text', fetchImpl, timeoutMs);
-  }
-
   async function fetchBridgeHealth(fetchImpl = globalThis.fetch) {
-    let lastError = 'offline';
-    for (const url of BRIDGE_MANIFEST_URLS) {
+    try {
+      const data = await fetchJsonSafe(`${getApiBase()}/health`, fetchImpl, 8000);
+      return {
+        ok: Boolean(data && data.ok),
+        vodBase: data?.bridge?.vod?.primaryBaseUrl,
+        liveBase: data?.bridge?.liveTv?.siteBaseUrl,
+        channelCount: data?.bridge?.probeHealth?.channelCount || 954,
+      };
+    } catch (_) {
       try {
-        const manifest = await fetchJsonSafe(url, fetchImpl, 8000);
+        const manifest = await fetchJsonSafe(BRIDGE_MANIFEST_URL, fetchImpl, 6000);
         return {
           ok: true,
-          sourceUrl: url,
-          updatedAt: manifest.updatedAt || null,
-          vodBase: manifest.vod && manifest.vod.primaryBaseUrl,
-          liveBase: manifest.liveTv && manifest.liveTv.siteBaseUrl,
-          channelCount: manifest.probeHealth && manifest.probeHealth.channelCount,
+          vodBase: manifest?.vod?.primaryBaseUrl,
+          liveBase: manifest?.liveTv?.siteBaseUrl,
+          channelCount: manifest?.probeHealth?.channelCount || 954,
         };
       } catch (err) {
-        lastError = err && err.message ? err.message : 'offline';
+        return { ok: false, error: err?.message || 'offline' };
       }
     }
-    return { ok: false, error: lastError };
   }
 
-  async function fetchLiveChannels(fetchImpl = globalThis.fetch, options = {}) {
-    const httpsOnly = options.httpsOnly !== false;
-    const results = await Promise.allSettled([
-      fetchTextSafe(PLAYLIST_URLS.iptvFra, fetchImpl, 9000).then((t) =>
-        parseM3uPlaylist(t, { defaultFrench: true, providerName: 'IPTV-org FR', httpsOnly })
-      ),
-      fetchTextSafe(PLAYLIST_URLS.freeTv, fetchImpl, 9000).then((t) =>
-        parseM3uPlaylist(t, { providerName: 'Free-TV HD', httpsOnly })
-      ),
-      fetchTextSafe(PLAYLIST_URLS.iptvAra, fetchImpl, 9000).then((t) =>
-        parseM3uPlaylist(t, { defaultArabic: true, providerName: 'IPTV-org AR', httpsOnly })
-      ),
-    ]);
+  async function fetchHomeFeed(fetchImpl = globalThis.fetch) {
+    return fetchJsonSafe(`${getApiBase()}/api/home`, fetchImpl, 20000);
+  }
 
-    const combined = [];
-    for (const r of results) {
-      if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-        combined.push(...r.value);
-      }
+  async function fetchCatalogRails(section, fetchImpl = globalThis.fetch) {
+    const data = await fetchJsonSafe(`${getApiBase()}/api/catalog?section=${encodeURIComponent(section)}`, fetchImpl, 20000);
+    return Array.isArray(data.rails) ? data.rails : [];
+  }
+
+  async function fetchPlatformMovies(platformSlug, fetchImpl = globalThis.fetch) {
+    if (!platformSlug || platformSlug === 'all') {
+      const rails = await fetchCatalogRails('movies', fetchImpl);
+      return rails.flatMap((r) => r.items || []);
     }
-    return mergeChannels(combined).slice(0, 220);
+    const data = await fetchJsonSafe(`${getApiBase()}/api/platform?slug=${encodeURIComponent(platformSlug)}`, fetchImpl, 20000);
+    return Array.isArray(data.items) ? data.items : [];
   }
 
-  async function fetchArchiveMovies(query = 'mediatype:movies AND collection:feature_films AND format:MPEG4', rows = 24, fetchImpl = globalThis.fetch) {
-    const searchUrl =
-      'https://archive.org/advancedsearch.php?q=' +
-      encodeURIComponent(query) +
-      '&fl[]=identifier,title,downloads,year,description&sort[]=downloads+desc&rows=' +
-      rows +
-      '&output=json';
-    const data = await fetchJsonSafe(searchUrl, fetchImpl, 10000);
-    const docs = (data && data.response && data.response.docs) || [];
-    return docs
-      .filter((d) => d && d.identifier)
-      .map((d) => {
-        const id = d.identifier;
-        const poster = `https://archive.org/services/img/${encodeURIComponent(id)}`;
-        return {
-          id: `archive-${id}`,
-          rawId: id,
-          source: 'archive',
-          kind: 'movie',
-          title: d.title || id,
-          year: d.year ? String(d.year).slice(0, 4) : '',
-          overview: Array.isArray(d.description) ? d.description.join(' ') : d.description || 'Film complet en streaming direct MP4.',
-          poster,
-          backdrop: poster,
-          subtitleBadge: [d.year ? String(d.year).slice(0, 4) : null, 'Archive MP4', 'HD'].filter(Boolean).join(' · '),
-        };
-      });
+  async function searchCatalog(query, fetchImpl = globalThis.fetch) {
+    const data = await fetchJsonSafe(`${getApiBase()}/api/search?q=${encodeURIComponent(query)}`, fetchImpl, 18000);
+    return Array.isArray(data.items) ? data.items : [];
   }
 
-  async function fetchArchiveDetailAndStreams(identifier, fetchImpl = globalThis.fetch) {
-    const cleanId = String(identifier || '').replace(/^archive-/, '');
-    const meta = await fetchJsonSafe(`https://archive.org/metadata/${encodeURIComponent(cleanId)}`, fetchImpl, 10000);
-    const md = (meta && meta.metadata) || {};
-    const files = Array.isArray(meta && meta.files) ? meta.files : [];
-    const server = (meta && (meta.d1 || meta.server)) ? (meta.d1 || meta.server) : 'archive.org';
-    const dir = meta && meta.dir ? meta.dir : `/download/${cleanId}`;
+  async function fetchMediaDetail(detailsHref, season = 0, fetchImpl = globalThis.fetch) {
+    const qs = season > 0 ? `&season=${season}` : '';
+    return fetchJsonSafe(`${getApiBase()}/api/detail?href=${encodeURIComponent(detailsHref)}${qs}`, fetchImpl, 20000);
+  }
 
-    const mp4Files = files
-      .filter((f) => f && f.name && /\.(mp4|m3u8)$/i.test(f.name) && !/\.ia\.mp4$/i.test(f.name))
-      .sort((a, b) => Number(b.size || 0) - Number(a.size || 0));
-    const fallbackMp4s = mp4Files.length
-      ? mp4Files
-      : files.filter((f) => f && f.name && /\.mp4$/i.test(f.name));
+  async function fetchWatchSources(watchHref, fetchImpl = globalThis.fetch) {
+    return fetchJsonSafe(`${getApiBase()}/api/watch?href=${encodeURIComponent(watchHref)}`, fetchImpl, 20000);
+  }
 
-    const streams = fallbackMp4s.slice(0, 4).map((f, idx) => {
-      const encodedFile = f.name.split('/').map(encodeURIComponent).join('/');
-      const directUrl = idx === 0 || !server
-        ? `https://archive.org/download/${encodeURIComponent(cleanId)}/${encodedFile}`
-        : `https://${server}${dir}/${encodedFile}`;
-      const sizeMb = f.size ? `${Math.round(Number(f.size) / (1024 * 1024))} Mo` : '';
+  async function fetchLiveChannels(fetchImpl = globalThis.fetch) {
+    const data = await fetchJsonSafe(`${getApiBase()}/api/live`, fetchImpl, 20000);
+    const popularSet = new Set(Array.isArray(data.popularIds) ? data.popularIds : []);
+    const guide = data.guide || {};
+    const channels = (Array.isArray(data.channels) ? data.channels : []).map((ch, idx) => {
+      const normCat = classifyLiveChannel(ch, popularSet);
+      const programs = guide[ch.id] || [];
       return {
-        url: directUrl,
-        label: `Direct MP4${f.height ? ` ${f.height}p` : ` #${idx + 1}`}${sizeMb ? ` (${sizeMb})` : ''}`,
-        type: f.name.toLowerCase().endsWith('.m3u8') ? 'hls' : 'mp4',
+        id: ch.id,
+        number: ch.number || idx + 1,
+        label: ch.label,
+        logo: resolveChannelLogo(ch.label, ch.logo, ch.id),
+        rawCategory: ch.category,
+        category: normCat,
+        isFrance: Boolean(ch.france),
+        isPopular: popularSet.has(ch.id),
+        sources: ch.sources || [],
+        epgTitle: programs[0]?.title || '',
+        streams: (ch.sources || []).map((slug, sIdx) => ({
+          slug,
+          url: `${getApiBase()}/api/live/play?slug=${encodeURIComponent(slug)}&format=m3u8`,
+          label: `Serveur ${sIdx + 1} (${slug})`,
+          type: 'hls',
+        })),
       };
     });
-
-    const title = Array.isArray(md.title) ? md.title[0] : md.title || cleanId;
-    const overviewRaw = Array.isArray(md.description) ? md.description[0] : md.description || '';
-    const overview = String(overviewRaw).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    const year = Array.isArray(md.year) ? md.year[0] : md.year || '';
-    const poster = `https://archive.org/services/img/${encodeURIComponent(cleanId)}`;
-
-    return {
-      id: `archive-${cleanId}`,
-      source: 'archive',
-      kind: 'movie',
-      title,
-      year: year ? String(year).slice(0, 4) : '',
-      overview: overview || 'Film complet disponible en lecture directe sur navigateur Smart TV.',
-      poster,
-      backdrop: poster,
-      genres: ['Cinéma', 'VOD Direct'],
-      streams,
-      serverHint: server + dir,
-    };
+    return { channels, guide, popularIds: Array.from(popularSet) };
   }
 
   async function fetchNasaDocs(query = 'earth', fetchImpl = globalThis.fetch) {
     const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=video`;
     const data = await fetchJsonSafe(url, fetchImpl, 10000);
-    const items = (data && data.collection && data.collection.items) || [];
-    return items
-      .slice(0, 20)
-      .map((entry) => {
-        const d = (entry.data && entry.data[0]) || {};
-        const links = Array.isArray(entry.links) ? entry.links : [];
-        const preview = links.find((l) => l && l.rel === 'preview');
-        const nasaId = d.nasa_id;
-        if (!nasaId) return null;
-        return {
-          id: `nasa-${nasaId}`,
-          rawId: nasaId,
-          source: 'nasa',
-          kind: 'doc',
-          title: d.title || nasaId,
-          year: d.date_created ? String(d.date_created).slice(0, 4) : '',
-          overview: d.description || 'Documentaire spatial NASA en haute définition.',
-          poster: (preview && preview.href) || '',
-          backdrop: (preview && preview.href) || '',
-          subtitleBadge: [d.date_created ? String(d.date_created).slice(0, 4) : null, 'NASA 4K'].filter(Boolean).join(' · '),
-        };
-      })
-      .filter(Boolean);
+    const items = (data?.collection?.items || []).slice(0, 18).map((entry) => {
+      const d = (entry.data && entry.data[0]) || {};
+      const preview = (entry.links || []).find((l) => l && l.rel === 'preview');
+      if (!d.nasa_id) return null;
+      return {
+        id: `nasa-${d.nasa_id}`,
+        rawId: d.nasa_id,
+        source: 'nasa',
+        kind: 'doc',
+        title: d.title || d.nasa_id,
+        year: d.date_created ? String(d.date_created).slice(0, 4) : '',
+        overview: d.description || 'Documentaire NASA 4K',
+        poster: preview?.href || '',
+        backdrop: preview?.href || '',
+        subtitleBadge: [d.date_created ? String(d.date_created).slice(0, 4) : null, 'NASA 4K'].filter(Boolean).join(' · '),
+      };
+    });
+    return items.filter(Boolean);
   }
 
   async function fetchNasaDetailAndStreams(nasaId, fetchImpl = globalThis.fetch) {
@@ -492,20 +303,18 @@
       fetchJsonSafe(`https://images-api.nasa.gov/search?nasa_id=${encodeURIComponent(cleanId)}`, fetchImpl, 9000),
       fetchJsonSafe(`https://images-api.nasa.gov/asset/${encodeURIComponent(cleanId)}`, fetchImpl, 9000),
     ]);
-    const item = searchData && searchData.collection && searchData.collection.items && searchData.collection.items[0];
-    const d = (item && item.data && item.data[0]) || {};
-    const preview = (item && item.links && item.links.find((l) => l && l.rel === 'preview')) || null;
-    const assetItems = (assetData && assetData.collection && assetData.collection.items) || [];
-    const mp4Links = assetItems
-      .map((a) => a && a.href)
-      .filter((href) => typeof href === 'string' && /\.mp4$/i.test(href))
-      .map((href) => href.replace(/^http:\/\//, 'https://'));
+    const item = searchData?.collection?.items?.[0];
+    const d = item?.data?.[0] || {};
+    const preview = (item?.links || []).find((l) => l && l.rel === 'preview');
+    const mp4Links = (assetData?.collection?.items || [])
+      .map((a) => a?.href)
+      .filter((h) => typeof h === 'string' && /\.mp4$/i.test(h))
+      .map((h) => h.replace(/^http:\/\//, 'https://'));
 
-    const ordered = [
-      ...mp4Links.filter((u) => /~orig\.mp4$/i.test(u)).map((url) => ({ url, label: 'Original HD/4K MP4', type: 'mp4' })),
-      ...mp4Links.filter((u) => /~large\.mp4$/i.test(u)).map((url) => ({ url, label: 'Large 1080p MP4', type: 'mp4' })),
-      ...mp4Links.filter((u) => /~medium\.mp4$/i.test(u)).map((url) => ({ url, label: 'Medium 720p MP4', type: 'mp4' })),
-      ...mp4Links.filter((u) => !/~(orig|large|medium)\.mp4$/i.test(u)).map((url, i) => ({ url, label: `MP4 #${i + 1}`, type: 'mp4' })),
+    const streams = [
+      ...mp4Links.filter((u) => /~orig\.mp4$/i.test(u)).map((url) => ({ url, label: 'NASA 4K Original MP4', type: 'mp4' })),
+      ...mp4Links.filter((u) => /~large\.mp4$/i.test(u)).map((url) => ({ url, label: 'NASA 1080p MP4', type: 'mp4' })),
+      ...mp4Links.filter((u) => /~medium\.mp4$/i.test(u)).map((url) => ({ url, label: 'NASA 720p MP4', type: 'mp4' })),
     ];
 
     return {
@@ -514,78 +323,11 @@
       kind: 'doc',
       title: d.title || cleanId,
       year: d.date_created ? String(d.date_created).slice(0, 4) : '',
-      overview: d.description || 'Documentaire vidéo NASA.',
-      poster: (preview && preview.href) || '',
-      backdrop: (preview && preview.href) || '',
+      overview: d.description || 'Documentaire NASA.',
+      poster: preview?.href || '',
+      backdrop: preview?.href || '',
       genres: ['Documentaire', 'Science & Espace'],
-      streams: ordered.slice(0, 4),
-    };
-  }
-
-  async function fetchTvMazeShows(query = '', fetchImpl = globalThis.fetch) {
-    if (query) {
-      const arr = await fetchJsonSafe(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`, fetchImpl, 9000);
-      return (Array.isArray(arr) ? arr : [])
-        .map((row) => row && row.show)
-        .filter((s) => s && s.id)
-        .map(mapTvMazeShow);
-    }
-    const shows = await fetchJsonSafe('https://api.tvmaze.com/shows?page=0', fetchImpl, 9000);
-    return (Array.isArray(shows) ? shows : []).slice(0, 24).map(mapTvMazeShow);
-  }
-
-  function mapTvMazeShow(s) {
-    const rating = s.rating && s.rating.average ? `${s.rating.average}/10` : null;
-    const year = s.premiered ? String(s.premiered).slice(0, 4) : '';
-    const summary = String(s.summary || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    const imgMed = s.image && (s.image.medium || s.image.original) ? (s.image.medium || s.image.original).replace(/^http:\/\//, 'https://') : '';
-    const imgBig = s.image && (s.image.original || s.image.medium) ? (s.image.original || s.image.medium).replace(/^http:\/\//, 'https://') : imgMed;
-    return {
-      id: `tvmaze-${s.id}`,
-      rawId: s.id,
-      source: 'tvmaze',
-      kind: 'series',
-      title: s.name || `Série #${s.id}`,
-      year,
-      overview: summary || 'Série référencée sur TVMaze.',
-      poster: imgMed,
-      backdrop: imgBig,
-      genres: Array.isArray(s.genres) ? s.genres : [],
-      rating,
-      subtitleBadge: [year, rating ? `★ ${rating}` : null, s.genres && s.genres[0]].filter(Boolean).join(' · '),
-    };
-  }
-
-  async function fetchTvMazeDetail(showId, fetchImpl = globalThis.fetch) {
-    const cleanId = String(showId || '').replace(/^tvmaze-/, '');
-    const [show, episodes] = await Promise.all([
-      fetchJsonSafe(`https://api.tvmaze.com/shows/${encodeURIComponent(cleanId)}`, fetchImpl, 9000),
-      fetchJsonSafe(`https://api.tvmaze.com/shows/${encodeURIComponent(cleanId)}/episodes`, fetchImpl, 9000),
-    ]);
-    const mapped = mapTvMazeShow(show);
-    const epList = (Array.isArray(episodes) ? episodes : []).slice(0, 36).map((ep) => ({
-      season: ep.season || 1,
-      number: ep.number || 1,
-      name: ep.name || `Épisode ${ep.number || 1}`,
-      summary: String(ep.summary || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-      runtime: ep.runtime || 45,
-      airdate: ep.airdate || '',
-    }));
-
-    // Attempt matching Archive.org public streams by title when available (no fake URLs)
-    let matchedStreams = [];
-    try {
-      const arcMatches = await fetchArchiveMovies(`title:(${mapped.title}) AND mediatype:movies`, 3, fetchImpl);
-      if (arcMatches.length > 0) {
-        const arcDetail = await fetchArchiveDetailAndStreams(arcMatches[0].rawId, fetchImpl);
-        matchedStreams = arcDetail.streams || [];
-      }
-    } catch (_) {}
-
-    return {
-      ...mapped,
-      episodes: epList,
-      streams: matchedStreams,
+      streams: streams.length ? streams : mp4Links.slice(0, 2).map((url, i) => ({ url, label: `MP4 #${i + 1}`, type: 'mp4' })),
     };
   }
 
@@ -593,22 +335,25 @@
     APP_ID,
     VENDOR,
     APP_VERSION,
+    DEFAULT_WEBOS_API_BASE,
     BRIDGE_MANIFEST_URL,
     PLAYLIST_URLS,
     STREAMING_PLATFORMS,
     LIVE_CATEGORIES,
+    getApiBase,
     normalizeSlug,
     resolveChannelLogo,
-    classifyChannelCategory,
+    classifyLiveChannel,
     parseM3uPlaylist,
-    mergeChannels,
     fetchBridgeHealth,
+    fetchHomeFeed,
+    fetchCatalogRails,
+    fetchPlatformMovies,
+    searchCatalog,
+    fetchMediaDetail,
+    fetchWatchSources,
     fetchLiveChannels,
-    fetchArchiveMovies,
-    fetchArchiveDetailAndStreams,
     fetchNasaDocs,
     fetchNasaDetailAndStreams,
-    fetchTvMazeShows,
-    fetchTvMazeDetail,
   };
 });

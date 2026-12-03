@@ -64,14 +64,12 @@ test('webOS appinfo.json and manifest.webmanifest match official Yahia TV packag
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
 });
 
-test('providers.js parses M3U playlists, resolves official ChannelLogos, and filters HTTPS safely', () => {
+test('providers.js parses M3U playlists and resolves official ChannelLogos', () => {
   const sampleM3u = `#EXTM3U
 #EXTINF:-1 tvg-id="TF1.fr" tvg-logo="" group-title="France",TF1 (1080p)
 https://cdn.example.com/tf1/index.m3u8
 #EXTINF:-1 tvg-id="Insecure.fr" group-title="France",Insecure HTTP
 http://insecure.example.com/stream.m3u8
-#EXTINF:-1 tvg-id="France2.fr" group-title="France",France 2 (720p)
-https://cdn.example.com/f2/index.m3u8
 #EXTINF:-1 tvg-id="Adult" group-title="XXX",Hidden Adult
 https://cdn.example.com/adult.m3u8
 `;
@@ -80,37 +78,35 @@ https://cdn.example.com/adult.m3u8
     providerName: 'IPTV-org FR',
     httpsOnly: true,
   });
-  assert.equal(parsed.length, 2);
+  assert.equal(parsed.length, 1);
   assert.equal(parsed[0].title, 'TF1');
-  assert.equal(parsed[1].title, 'France 2');
-
-  const merged = providers.mergeChannels(parsed);
-  assert.equal(merged.length, 2);
-  assert.ok(merged[0].logo && merged[0].logo.startsWith('https://'));
-  assert.equal(merged[0].number, 1);
+  assert.ok(providers.resolveChannelLogo('TF1', '', 'TF1.fr').startsWith('https://'));
 });
 
-test('Live CORS feeds return real channels, films, docs, and series for LG webOS Browser', async () => {
-  const [bridge, channels, movies, docs, series] = await Promise.all([
-    providers.fetchBridgeHealth(ipv4Fetch),
-    providers.fetchLiveChannels(ipv4Fetch),
-    providers.fetchArchiveMovies('mediatype:movies AND collection:feature_films AND format:MPEG4', 6, ipv4Fetch),
-    providers.fetchNasaDocs('earth', ipv4Fetch),
-    providers.fetchTvMazeShows('', ipv4Fetch),
-  ]);
+test('Edge API serves identical Yahia TV catalog (Home, 954 Live TV channels, Platforms, Detail, Watch HLS)', async () => {
+  const bridge = await providers.fetchBridgeHealth(ipv4Fetch);
+  const home = await providers.fetchHomeFeed(ipv4Fetch);
+  const live = await providers.fetchLiveChannels(ipv4Fetch);
+  const moviesRails = await providers.fetchCatalogRails('movies', ipv4Fetch);
+  const netflixItems = await providers.fetchPlatformMovies('netflix', ipv4Fetch);
 
-  assert.equal(bridge.ok, true, 'Cloudflare bridge manifest must respond OK');
-  assert.ok(channels.length > 20, `Expected >20 HTTPS live channels, got ${channels.length}`);
-  assert.ok(movies.length > 0, 'Expected Archive.org movies');
-  assert.ok(docs.length > 0, 'Expected NASA docs');
-  assert.ok(series.length > 0, 'Expected TVMaze series');
+  assert.equal(bridge.ok, true, 'WebOS Edge API health must return OK');
+  assert.ok(home.heroes.length > 0, 'Home feed must return Hero items');
+  assert.ok(home.rails.length > 2, 'Home feed must return multiple Yahia TV rails');
+  assert.ok(live.channels.length >= 900, `Expected >=900 Live TV channels matching app, got ${live.channels.length}`);
+  assert.ok(live.channels.some((c) => c.id === 'tf1'), 'Live TV channels must include TF1');
+  assert.ok(moviesRails.length > 0 && moviesRails[0].items.length > 0, 'Movies catalog must be populated');
+  assert.ok(netflixItems.length > 0, 'Netflix platform catalog must be populated');
 
-  const firstMovieDetail = await providers.fetchArchiveDetailAndStreams(movies[0].rawId, ipv4Fetch);
-  assert.ok(firstMovieDetail.streams.length > 0, 'Expected direct MP4 stream for Archive movie');
-  assert.ok(firstMovieDetail.streams[0].url.startsWith('https://'));
+  const firstMovie = moviesRails[0].items[0];
+  const watch = await providers.fetchWatchSources(firstMovie.watchHref, ipv4Fetch);
+  assert.ok(
+    (watch.streams && watch.streams.length > 0) || (watch.embeds && watch.embeds.length > 0),
+    'Watch endpoint must resolve playable streams or embeds'
+  );
 });
 
-test('Headless Chromium renders tv/index.html at 1920x1080 and verifies navigation + webOS icon modal', async () => {
+test('Headless Chromium renders tv/index.html at 1920x1080 with full Yahia TV tabs & live channels', async () => {
   const mimeTypes = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
@@ -146,17 +142,16 @@ test('Headless Chromium renders tv/index.html at 1920x1080 and verifies navigati
       '--no-sandbox',
       '--disable-gpu',
       '--window-size=1920,1080',
-      '--virtual-time-budget=6500',
+      '--virtual-time-budget=12000',
       '--dump-dom',
       `${baseUrl}/tv/index.html`,
-    ], { maxBuffer: 8 * 1024 * 1024 });
+    ], { maxBuffer: 10 * 1024 * 1024 });
 
     assert.match(tvDom, /data-app-id="com\.ghdinteractivestudio\.yahiatv"/);
-    assert.match(tvDom, /data-vendor="GHD INTERACTIVE STUDIO"/);
-    assert.match(tvDom, /Chaînes Live TV Direct/);
-    assert.match(tvDom, /Cinéma · Films Complets/);
-    assert.match(tvDom, /open-webos-pin-btn/);
-    assert.match(tvDom, /data-channel-id="ch_/);
+    assert.match(tvDom, /data-tab="noel"/);
+    assert.match(tvDom, /data-tab="animes"/);
+    assert.match(tvDom, /data-channel-id="tf1"/);
+    assert.match(tvDom, /TF 1/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

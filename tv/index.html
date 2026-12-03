@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Yahia TV — Smart TV WebOS (1920x1080)</title>
-  <meta name="description" content="Yahia TV par GHD INTERACTIVE STUDIO (com.ghdinteractivestudio.yahiatv) — Web App OTT optimisée pour navigateur LG webOS 1920x1080.">
+  <meta name="description" content="Yahia TV par GHD INTERACTIVE STUDIO (com.ghdinteractivestudio.yahiatv) — Web App OTT complète (Live TV, Films, Séries, Animés, Docs) optimisée pour navigateur LG webOS 1920x1080.">
   <meta name="application-name" content="Yahia TV">
   <meta name="apple-mobile-web-app-title" content="Yahia TV">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,7 +22,7 @@
 </head>
 <body>
   <div class="tv-app-shell" data-app-id="com.ghdinteractivestudio.yahiatv" data-vendor="GHD INTERACTIVE STUDIO">
-    <!-- Barre de navigation haute Smart TV -->
+    <!-- Barre de navigation haute Smart TV identique à Yahia TV -->
     <header class="tv-topbar">
       <div class="tv-brand">
         <img src="icon.png" alt="Logo Yahia TV" class="tv-brand-logo">
@@ -34,9 +34,11 @@
 
       <nav aria-label="Menu Smart TV" class="tv-nav-pills">
         <button type="button" class="tv-nav-btn tv-focusable is-active" data-tab="home">Accueil</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="noel">Noël</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="live">Live TV</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="movies">Films</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="series">Séries</button>
+        <button type="button" class="tv-nav-btn tv-focusable" data-tab="animes">Animés</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="docs">Docs</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="platforms">Plateformes</button>
         <button type="button" class="tv-nav-btn tv-focusable" data-tab="search">Recherche</button>
@@ -53,10 +55,8 @@
       </div>
     </header>
 
-    <!-- Zone de contenu principale scrollable 1920x1080 -->
     <main id="tv-workspace" class="tv-workspace" tabindex="-1"></main>
 
-    <!-- Indicateur discret télécommande webOS -->
     <div aria-hidden="true" class="tv-remote-hint-bar">
       <span><span class="tv-kbd">◀ ▲ ▼ ▶</span> Naviguer</span>
       <span><span class="tv-kbd">OK</span> Ouvrir</span>
@@ -65,9 +65,10 @@
     </div>
   </div>
 
-  <!-- Lecteur plein écran 1920x1080 -->
+  <!-- Lecteur plein écran 1920x1080 (HLS / MP4 natif + secours iframe) -->
   <section id="tv-player-overlay" class="tv-player-overlay is-hidden" aria-label="Lecteur vidéo Yahia TV">
     <video id="tv-video-el" class="tv-video-element" playsinline autoplay></video>
+    <iframe id="tv-embed-el" class="tv-video-element is-hidden" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="no-referrer" style="border:0;display:none;"></iframe>
     <div id="tv-player-hud" class="tv-player-hud">
       <div class="tv-player-top">
         <div class="tv-player-title-wrap">
@@ -104,7 +105,7 @@
     </div>
   </section>
 
-  <!-- Modal Fiche Détails / Épisodes -->
+  <!-- Modal Fiche Détails / Saisons / Épisodes / Similaires -->
   <div id="detail-modal" class="tv-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Détails du média">
     <div id="detail-modal-content" class="tv-modal-card"></div>
   </div>
@@ -164,14 +165,14 @@
       </div>
 
       <div style="padding:18px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:8px;">
-        <span style="font-size:14px;color:#94A3B8;">État du pont Yahia TV (Cloudflare Bridge)</span>
+        <span style="font-size:14px;color:#94A3B8;">État du serveur Yahia TV (Catalogue + 954 chaînes Live)</span>
         <strong id="settings-bridge-status" style="font-size:17px;">Vérification…</strong>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <label for="custom-proxy-input" style="font-size:15px;font-weight:600;color:#CBD5E1;">Passerelle CORS optionnelle (Cloudflare Worker /proxy?url=)</label>
+        <label for="custom-proxy-input" style="font-size:15px;font-weight:600;color:#CBD5E1;">URL API Edge personnalisée (laisser vide pour utiliser l’API officielle)</label>
         <div class="tv-search-bar" style="max-width:100%;">
-          <input id="custom-proxy-input" type="url" class="tv-search-input tv-focusable" placeholder="https://votre-worker.workers.dev/proxy?url=">
+          <input id="custom-proxy-input" type="url" class="tv-search-input tv-focusable" placeholder="https://yahia-tv-webos-api.dili-express-notifications-dispatcher.workers.dev">
           <button type="button" class="tv-btn-primary tv-focusable" data-action="save-proxy">Enregistrer</button>
         </div>
       </div>
