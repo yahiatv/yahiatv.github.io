@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yahia TV — Le streaming gratuit pour les francophones</title>
+  <meta name="description" content="Téléchargez Yahia TV sur Android TV, téléphone et tablette : streaming gratuit, interface en français et mises à jour in-app officielles depuis GitHub Releases.">
+  <meta property="og:title" content="Yahia TV — Le streaming gratuit pour les francophones">
+  <meta property="og:description" content="Application gratuite Android TV, Mobile & Tablette avec Live TV, Films, Séries et mises à jour in-app vérifiées.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo-rounded.png">
+  <link rel="icon" type="image/png" href="assets/logo-rounded.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent-red': '#E5252A',
+            'accent-orange': '#FF6B35',
+            'glow-violet': '#6344F5',
+            'dark-primary': '#E5252A',
+            'dark-on-primary': '#FFFFFF',
+            'dark-primary-container': '#C00017',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#FF6B35',
+            'dark-on-secondary': '#323232',
+            'dark-tertiary': '#745AFF',
+            'dark-on-tertiary': '#FFFFFF',
+            'dark-background': '#0B0D18',
+            'dark-on-background': '#F8FAFC',
+            'dark-surface': '#0B0D18',
+            'dark-surface-container-low': '#121526',
+            'dark-surface-container': '#181C32',
+            'dark-surface-container-high': '#202540',
+            'dark-on-surface': '#F8FAFC',
+            'dark-on-surface-variant': '#A5ADC6',
+            'dark-outline': '#646D8A',
+            'dark-outline-variant': '#272D4A',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '32px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '200ms',
+            'surface-enter': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes float-phone {
+      0%, 100% { transform: perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(0px); }
+      50% { transform: perspective(1000px) rotateY(-5deg) rotateX(1deg) translateY(-8px); }
+    }
+    @keyframes float-tablet {
+      0%, 100% { transform: perspective(1000px) rotateY(7deg) rotateX(3deg) translateY(0px); }
+      50% { transform: perspective(1000px) rotateY(4deg) rotateX(1deg) translateY(-6px); }
+    }
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .tv-curved {
+      transform: perspective(1200px) rotateX(2deg);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 60px -10px rgba(99, 68, 245, 0.25);
+    }
+    .phone-float {
+      animation: float-phone 5.5s ease-in-out infinite;
+    }
+    .tablet-float {
+      animation: float-tablet 6s ease-in-out 0.4s infinite;
+    }
+    .badge-float-1 {
+      animation: float-badge 4.2s ease-in-out infinite;
+    }
+    .badge-float-2 {
+      animation: float-badge 4.8s ease-in-out 0.8s infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 250ms ease-out;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .reveal-section {
+      transition: transform 500ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-pending {
+      transform: translateY(12px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phone-float, .tablet-float, .badge-float-1, .badge-float-2, .tv-curved {
+        animation: none;
+        transform: none;
+      }
+      .reveal-pending {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <!-- 1. Barre de navigation fixe en haut -->
+  <header class="sticky top-0 z-50 w-full border-b border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Logo à gauche -->
+      <a href="#accueil" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded-lg">
+        <img src="assets/logo-rounded.png" alt="Logo Yahia TV" class="w-10 h-10 rounded object-contain">
+        <span class="font-display text-title-lg text-dark-on-surface tracking-tight">Yahia TV</span>
+      </a>
+
+      <!-- Liens desktop -->
+      <div class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#accueil" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded transition-colors duration-state-change">Accueil</a>
+        <a href="#fonctionnalites" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded transition-colors duration-state-change">Fonctionnalités</a>
+        <a href="#installation" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded transition-colors duration-state-change">Installation</a>
+        <a href="#faq" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded transition-colors duration-state-change">FAQ</a>
+      </div>
+
+      <!-- Bouton rouge prominent à droite + hamburger mobile -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="download.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-gradient-to-r from-dark-primary-container to-accent-red text-dark-on-primary font-label text-label-lg shadow-lg shadow-accent-red/25 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Télécharger l’APK</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile déroulant -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-dark-outline-variant bg-dark-surface-container-low/95 backdrop-blur-md px-page-margin py-gutter-lg">
+      <div class="flex flex-col gap-gutter-md">
+        <a href="#accueil" class="mobile-nav-link font-label text-label-lg text-dark-on-surface py-1">Accueil</a>
+        <a href="#fonctionnalites" class="mobile-nav-link font-label text-label-lg text-dark-on-surface-variant py-1">Fonctionnalités</a>
+        <a href="#installation" class="mobile-nav-link font-label text-label-lg text-dark-on-surface-variant py-1">Installation</a>
+        <a href="#faq" class="mobile-nav-link font-label text-label-lg text-dark-on-surface-variant py-1">FAQ</a>
+        <a href="download.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-gradient-to-r from-dark-primary-container to-accent-red text-dark-on-primary font-label text-label-lg mt-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Télécharger l’APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Section Hero — pleine hauteur -->
+    <section id="accueil" class="relative min-h-[calc(100vh-5rem)] overflow-hidden flex items-center py-section">
+      <!-- Halos lumineux rouge & violet/bleu en arrière-plan -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(229,37,42,0.18),transparent_65%)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute top-1/4 right-0 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(99,68,245,0.22),transparent_65%)]"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin w-full grid grid-cols-1 lg:grid-cols-12 gap-section items-center">
+        <!-- Colonne gauche : Titre, sous-titre, CTA -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-accent-red"></span>
+            <span id="live-version-badge" class="font-label text-label-sm text-dark-on-surface-variant">Site officiel • TV, Mobile &amp; Tablette (v1.6.23)</span>
+          </div>
+
+          <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-dark-on-surface text-balance">
+            Yahia TV — Le streaming gratuit pour les francophones
+          </h1>
+
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-2xl">
+            Découvrez Yahia TV sur Android TV, téléphone et tablette : une application gratuite, simple et rapide. Téléchargez l’APK officiel directement depuis GitHub et profitez des mises à jour automatiques in-app.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="download.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-gradient-to-r from-dark-primary-container to-accent-red text-dark-on-primary font-label text-label-lg shadow-xl shadow-accent-red/30 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+              <span>Télécharger l’APK</span>
+            </a>
+          </div>
+
+          <p class="font-label text-label-sm text-dark-on-surface-variant">
+            Gratuit • TV, Mobile &amp; Tablette • Français • Téléchargement direct GitHub
+          </p>
+        </div>
+
+        <!-- Colonne droite : TV Grandiose Curved (Splash Screen) + Tablette & Mobile en mode paysage -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-gutter-lg">
+          <div aria-hidden="true" class="pointer-events-none absolute -top-4 w-[460px] h-80 rounded-full bg-[radial-gradient(circle,rgba(116,90,255,0.32),transparent_70%)]"></div>
+
+          <!-- Badges flottants en haut -->
+          <div class="hidden sm:flex badge-float-1 absolute -top-2 left-2 z-20 items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant shadow-lg">
+            <span class="material-symbols-outlined text-[16px] text-accent-orange" aria-hidden="true">verified</span>
+            <span class="font-label text-label-sm text-dark-on-surface">100% Gratuit</span>
+          </div>
+
+          <div class="hidden sm:flex badge-float-2 absolute -top-2 right-2 z-20 items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant shadow-lg">
+            <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">tv</span>
+            <span class="font-label text-label-sm text-dark-on-surface">TV • Tablette • Mobile</span>
+          </div>
+
+          <!-- Grandiose Curved Smart TV (Splash Screen) -->
+          <div class="relative w-full max-w-[540px] flex flex-col items-center">
+            <div class="tv-curved relative w-full rounded-xl p-2 bg-gradient-to-b from-dark-outline-variant via-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant">
+              <div aria-hidden="true" class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-dark-on-surface/40 to-transparent"></div>
+              <div class="relative rounded-lg overflow-hidden bg-dark-surface aspect-video flex flex-col items-center justify-center p-gutter-xl">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(116,90,255,0.26),transparent_65%)]"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.06)_0%,transparent_38%,transparent_65%,rgba(255,255,255,0.04)_100%)]"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-black/40 to-transparent"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-black/40 to-transparent"></div>
+
+                <div class="relative z-10 flex items-center gap-gutter-md -mt-4">
+                  <img src="assets/logo-rounded.png" alt="Splash screen Yahia TV sur Smart TV Curved" class="w-16 h-16 sm:w-20 sm:h-20 rounded-md object-contain shadow-xl">
+                  <div class="flex flex-col text-left">
+                    <span class="font-display text-title-lg text-dark-on-surface tracking-tight">Yahia TV</span>
+                    <span class="font-label text-label-sm text-dark-on-surface-variant">Streaming et live TV</span>
+                  </div>
+                </div>
+                <div class="relative z-10 w-40 h-1.5 rounded-full bg-dark-surface-container-high overflow-hidden mt-gutter-md">
+                  <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-accent-red to-accent-orange"></div>
+                </div>
+              </div>
+              <div aria-hidden="true" class="mx-auto mt-1 w-8 h-0.5 rounded-full bg-accent-red/70"></div>
+            </div>
+            <div class="w-20 h-4 bg-gradient-to-b from-dark-outline-variant to-dark-surface-container-high border-x border-dark-outline-variant"></div>
+            <div class="w-48 h-2 rounded-full bg-gradient-to-r from-transparent via-dark-outline-variant to-transparent border-t border-dark-on-surface/20"></div>
+          </div>
+
+          <!-- Tablette & Mobile en mode paysage de part et d'autre devant la TV -->
+          <div class="relative z-10 -mt-10 sm:-mt-14 w-full max-w-[560px] flex items-center sm:items-end justify-between gap-gutter-md px-1">
+            <!-- Tablette en mode paysage (Live TV) -->
+            <div class="tablet-float w-[54%] rounded-lg p-1.5 sm:p-2 bg-dark-surface-container-high border border-dark-outline-variant shadow-2xl">
+              <div class="relative rounded-sm overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[16/9]">
+                <img src="assets/screen-livetv.jpg" alt="Yahia TV sur tablette en mode paysage — Live TV" class="w-full h-full object-cover">
+                <div aria-hidden="true" class="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-dark-outline-variant"></div>
+              </div>
+            </div>
+
+            <!-- Mobile en mode paysage (Accueil) -->
+            <div class="phone-float w-[44%] rounded-xl p-1.5 bg-dark-surface-container-high border border-dark-outline-variant shadow-2xl">
+              <div class="relative rounded-lg overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-accueil.jpg" alt="Yahia TV sur mobile en mode paysage — Accueil" class="w-full h-full object-cover">
+                <div aria-hidden="true" class="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 w-1 h-5 rounded-full bg-dark-surface/80 border border-dark-outline-variant"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bandeau de confiance -->
+    <section aria-label="Points clés de confiance" class="reveal-section border-y border-dark-outline-variant bg-dark-surface-container-low/70 backdrop-blur-sm py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-center lg:justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-accent-red" aria-hidden="true">sell</span>
+          <span class="font-label text-label-lg text-dark-on-surface">100% Gratuit</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-accent-orange" aria-hidden="true">language</span>
+          <span class="font-label text-label-lg text-dark-on-surface">Interface en français</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-dark-tertiary" aria-hidden="true">bolt</span>
+          <span class="font-label text-label-lg text-dark-on-surface">Installation simple</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-accent-red" aria-hidden="true">code</span>
+          <span class="font-label text-label-lg text-dark-on-surface">Téléchargement direct GitHub</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-accent-orange" aria-hidden="true">devices</span>
+          <span class="font-label text-label-lg text-dark-on-surface">TV, Mobile &amp; Tablette</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section Fonctionnalités -->
+    <section id="fonctionnalites" class="reveal-section py-section lg:py-24">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+            Pourquoi choisir Yahia TV ?
+          </h2>
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Une application gratuite, pensée pour offrir une expérience simple sur TV, mobile et tablette aux utilisateurs francophones.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-primary/15 border border-dark-primary/30 flex items-center justify-center text-accent-red">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">100% Gratuit</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Profitez de Yahia TV sans abonnement ni paiement.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-secondary/15 border border-dark-secondary/30 flex items-center justify-center text-accent-orange">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">translate</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Interface en français</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Une expérience claire, simple et adaptée aux francophones.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-tertiary/15 border border-dark-tertiary/30 flex items-center justify-center text-dark-tertiary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">download_for_offline</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Téléchargement direct</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Installez l’APK rapidement depuis GitHub Releases.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-primary/15 border border-dark-primary/30 flex items-center justify-center text-accent-red">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">speed</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Léger et rapide</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Une application pensée pour être simple et fluide.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-secondary/15 border border-dark-secondary/30 flex items-center justify-center text-accent-orange">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">devices</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">TV, Mobile &amp; Tablette</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Compatible avec Android TV, les téléphones et les tablettes Android.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-sm border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md hover:border-accent-red/60 hover:-translate-y-1 transition-transform duration-state-change">
+            <div class="w-12 h-12 rounded-md bg-dark-tertiary/15 border border-dark-tertiary/30 flex items-center justify-center text-dark-tertiary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">update</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Mises à jour faciles</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Les nouvelles versions sont publiées sur GitHub et installées in-app.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Section Captures réelles de l’application -->
+    <section id="captures" class="reveal-section relative py-section lg:py-24 bg-dark-surface-container-low/60 border-y border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+              Découvrez Yahia TV en images
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-variant">
+              Aperçu de Yahia TV sur Smart TV (écran de démarrage), tablette et téléphone en mode paysage.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="gallery-prev" type="button" aria-label="Capture précédente" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+            </button>
+            <button id="gallery-next" type="button" aria-label="Capture suivante" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="screenshots-track" class="no-scrollbar flex gap-gutter-lg overflow-x-auto snap-x snap-mandatory pb-gutter-md">
+          <!-- 1 : Smart TV (Splash Screen uniquement) -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="flex flex-col items-center transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="w-full rounded-lg p-2 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl">
+                <div class="relative rounded-sm overflow-hidden bg-dark-surface aspect-[19.5/9] flex flex-col items-center justify-center p-gutter-md">
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(116,90,255,0.22),transparent_65%)]"></div>
+                  <div class="relative z-10 flex items-center gap-gutter-md">
+                    <img src="assets/logo-rounded.png" alt="Splash screen Yahia TV sur Smart TV" class="w-14 h-14 sm:w-16 sm:h-16 rounded-md object-contain shadow-lg">
+                    <div class="flex flex-col text-left">
+                      <span class="font-display text-title-lg text-dark-on-surface">Yahia TV</span>
+                      <span class="font-label text-label-sm text-dark-on-surface-variant">Streaming et live TV</span>
+                    </div>
+                  </div>
+                  <div class="relative z-10 w-28 h-1 rounded-full bg-dark-surface-container-high overflow-hidden mt-gutter-sm">
+                    <div class="h-full w-1/2 rounded-full bg-accent-orange"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-12 h-2 bg-dark-surface-container-high border-x border-dark-outline-variant"></div>
+              <div class="w-28 h-1 rounded-full bg-dark-outline-variant"></div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Smart TV</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Écran de démarrage</span>
+            </div>
+          </div>
+
+          <!-- 2 : Téléphone Paysage — Accueil -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="rounded-xl p-2 sm:p-2.5 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="relative rounded-lg overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-accueil.jpg" alt="Yahia TV — Écran d'accueil sur téléphone et tablette" class="w-full h-full object-cover">
+                <div aria-hidden="true" class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-8 rounded-full bg-dark-surface/80 border border-dark-outline-variant"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Accueil</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Mobile &amp; Tablette</span>
+            </div>
+          </div>
+
+          <!-- 3 : Téléphone Paysage — Live TV -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="rounded-xl p-2 sm:p-2.5 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="relative rounded-lg overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-livetv.jpg" alt="Yahia TV — Chaînes Live TV sur téléphone et tablette" class="w-full h-full object-cover">
+                <div aria-hidden="true" class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-8 rounded-full bg-dark-surface/80 border border-dark-outline-variant"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Live TV</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Mobile &amp; Tablette</span>
+            </div>
+          </div>
+
+          <!-- 4 : Tablette — Fiche Film -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="rounded-lg p-3 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="relative rounded-sm overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-detail.jpg" alt="Yahia TV — Fiche détaillée d'un film sur tablette" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Fiche Film</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Tablette &amp; Mobile</span>
+            </div>
+          </div>
+
+          <!-- 5 : Tablette — Catalogue Films -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="rounded-lg p-3 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="relative rounded-sm overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-catalogue.jpg" alt="Yahia TV — Catalogue des films sur tablette" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Catalogue Films</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Tablette &amp; Mobile</span>
+            </div>
+          </div>
+
+          <!-- 6 : Téléphone Paysage — Par plateforme -->
+          <div class="gallery-card snap-start shrink-0 w-[310px] sm:w-[420px] md:w-[460px] group flex flex-col gap-gutter-sm">
+            <div class="rounded-xl p-2 sm:p-2.5 bg-dark-surface-container-high border border-dark-outline-variant shadow-xl transition-transform duration-state-change group-hover:scale-[1.03]">
+              <div class="relative rounded-lg overflow-hidden bg-dark-surface border border-dark-outline-variant aspect-[19.5/9]">
+                <img src="assets/screen-plateformes.jpg" alt="Yahia TV — Filtrage par plateforme sur téléphone" class="w-full h-full object-cover">
+                <div aria-hidden="true" class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-8 rounded-full bg-dark-surface/80 border border-dark-outline-variant"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-title text-title-lg text-dark-on-surface">Par plateforme</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Mobile &amp; Tablette</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallery-dots" class="flex items-center justify-center gap-gutter-sm" aria-label="Indicateurs de galerie">
+          <button type="button" data-index="0" aria-label="Aller à la capture 1" class="gallery-dot w-6 h-2 rounded-full bg-accent-red transition-colors duration-state-change"></button>
+          <button type="button" data-index="1" aria-label="Aller à la capture 2" class="gallery-dot w-2 h-2 rounded-full bg-dark-outline-variant transition-colors duration-state-change"></button>
+          <button type="button" data-index="2" aria-label="Aller à la capture 3" class="gallery-dot w-2 h-2 rounded-full bg-dark-outline-variant transition-colors duration-state-change"></button>
+          <button type="button" data-index="3" aria-label="Aller à la capture 4" class="gallery-dot w-2 h-2 rounded-full bg-dark-outline-variant transition-colors duration-state-change"></button>
+          <button type="button" data-index="4" aria-label="Aller à la capture 5" class="gallery-dot w-2 h-2 rounded-full bg-dark-outline-variant transition-colors duration-state-change"></button>
+          <button type="button" data-index="5" aria-label="Aller à la capture 6" class="gallery-dot w-2 h-2 rounded-full bg-dark-outline-variant transition-colors duration-state-change"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Section Comment installer -->
+    <section id="installation" class="reveal-section py-section lg:py-24">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+            Installez Yahia TV en quelques minutes
+          </h2>
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Suivez ces étapes simples pour installer l’application sur votre appareil Android.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-display text-title-lg">1</span>
+              <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">download</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Téléchargez l’APK</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Cliquez sur le bouton de téléchargement et choisissez Android TV ou Mobile.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-display text-title-lg">2</span>
+              <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Autorisez l’installation</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Autorisez l’installation depuis des sources inconnues dans les paramètres Android.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-display text-title-lg">3</span>
+              <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">install_mobile</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Installez l’application</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Ouvrez le fichier APK téléchargé et lancez l’installation.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-display text-title-lg">4</span>
+              <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">play_circle</span>
+            </div>
+            <h3 class="font-title text-title-lg text-dark-on-surface">Profitez de Yahia TV</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Ouvrez l’application et commencez à l’utiliser gratuitement.
+            </p>
+          </article>
+        </div>
+
+        <div class="flex justify-center pt-gutter-sm">
+          <a href="download.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded-full bg-gradient-to-r from-dark-primary-container to-accent-red text-dark-on-primary font-label text-label-lg shadow-xl shadow-accent-red/25 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+            <span>Télécharger Yahia TV maintenant</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Section FAQ -->
+    <section id="faq" class="reveal-section py-section lg:py-24 bg-dark-surface-container-low/60 border-y border-dark-outline-variant">
+      <div class="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
+            Questions fréquentes
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="faq-item rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left" aria-expanded="true">
+              <span class="font-title text-title-lg text-dark-on-surface">Yahia TV est-elle gratuite ?</span>
+              <span class="material-symbols-outlined faq-chevron text-dark-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Oui, Yahia TV est totalement gratuite. Aucun abonnement ni paiement n’est nécessaire.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
+              <span class="font-title text-title-lg text-dark-on-surface">Sur quels appareils fonctionne Yahia TV ?</span>
+              <span class="material-symbols-outlined faq-chevron text-dark-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Yahia TV est conçue pour Android TV, les smartphones et les tablettes Android compatibles.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
+              <span class="font-title text-title-lg text-dark-on-surface">Comment télécharger l’application ?</span>
+              <span class="material-symbols-outlined faq-chevron text-dark-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Cliquez sur « Télécharger l’APK » puis choisissez Android TV ou Téléphone &amp; Tablette pour récupérer directement la dernière version officielle sur GitHub Releases.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
+              <span class="font-title text-title-lg text-dark-on-surface">L’application est-elle disponible en français ?</span>
+              <span class="material-symbols-outlined faq-chevron text-dark-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Oui, Yahia TV est pensée pour les utilisateurs francophones.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
+              <span class="font-title text-title-lg text-dark-on-surface">Le site est-il officiel ?</span>
+              <span class="material-symbols-outlined faq-chevron text-dark-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                  Oui, ce site est la page officielle de présentation et de téléchargement de Yahia TV, directement connectée au canal officiel de mises à jour in-app.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Section Contact / Support -->
+    <section id="contact" class="reveal-section py-section lg:py-24">
+      <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm max-w-xl mx-auto">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
+            Besoin d’aide ?
+          </h2>
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Contactez-nous ou vérifiez les dernières versions officielles sur GitHub Releases.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch max-w-3xl mx-auto w-full">
+          <a href="https://t.me/yahiatv" target="_blank" rel="noopener noreferrer" class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center gap-gutter-md hover:border-dark-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-dark-tertiary/15 border border-dark-tertiary/30 flex items-center justify-center text-dark-tertiary shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-dark-on-surface">Telegram</span>
+              <span class="font-body text-body-md text-dark-on-surface-variant">Support rapide</span>
+            </div>
+          </a>
+
+          <a id="all-releases-link" href="https://github.com/Anisghd-lab/Yahia-TV-Releases/releases/latest" target="_blank" rel="noopener noreferrer" class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center gap-gutter-md hover:border-accent-red/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-dark-primary/15 border border-dark-primary/30 flex items-center justify-center text-accent-red shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">deployed_code_update</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-dark-on-surface">GitHub Releases</span>
+              <span class="font-body text-body-md text-dark-on-surface-variant">APK officiels &amp; notes de version</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low py-section">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="assets/logo-rounded.png" alt="Logo Yahia TV" class="w-9 h-9 rounded object-contain">
+            <span class="font-display text-title-lg text-dark-on-surface">Yahia TV</span>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant">
+            Application gratuite pour les francophones.
+          </p>
+        </div>
+
+        <nav aria-label="Navigation pied de page" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#accueil" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Accueil</a>
+          <a href="#fonctionnalites" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Fonctionnalités</a>
+          <a href="#installation" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Installation</a>
+          <a href="#faq" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">FAQ</a>
+          <a href="download.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Télécharger</a>
+        </nav>
+      </div>
+
+      <div class="border-t border-dark-outline-variant pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-sm text-dark-on-surface-variant">
+          © 2026 Yahia TV. Tous droits réservés.
+        </p>
+        <p class="font-label text-label-sm text-dark-on-surface-variant">
+          Yahia TV est une application indépendante.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="releases.js"></script>
+  <script>
+    (function () {
+      if (globalThis.YahiaReleases) {
+        globalThis.YahiaReleases.hydrateReleaseLinks();
+      }
+
+      // Menu mobile hamburger
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu && menuIcon) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+          menuIcon.textContent = isOpen ? 'menu' : 'close';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // Galerie de captures : flèches et points indicateurs (pas adaptatif mobile/desktop)
+      const track = document.getElementById('screenshots-track');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+      const dots = Array.from(document.querySelectorAll('.gallery-dot'));
+
+      function getStepPx() {
+        const firstCard = track ? track.querySelector('.gallery-card') : null;
+        return firstCard ? Math.round(firstCard.getBoundingClientRect().width + 24) : 484;
+      }
+
+      function updateDots(activeIdx) {
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('w-6', idx === activeIdx);
+          dot.classList.toggle('bg-accent-red', idx === activeIdx);
+          dot.classList.toggle('w-2', idx !== activeIdx);
+          dot.classList.toggle('bg-dark-outline-variant', idx !== activeIdx);
+        });
+      }
+
+      if (track && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          track.scrollBy({ left: -getStepPx(), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+          track.scrollBy({ left: getStepPx(), behavior: 'smooth' });
+        });
+        track.addEventListener('scroll', () => {
+          const step = getStepPx();
+          const idx = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+          updateDots(idx);
+        });
+        dots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.index || 0);
+            track.scrollTo({ left: idx * getStepPx(), behavior: 'smooth' });
+            updateDots(idx);
+          });
+        });
+      }
+
+      // Accordéon FAQ
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach((other) => {
+            other.setAttribute('data-open', 'false');
+            const otherBtn = other.querySelector('.faq-trigger');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Animation douce à l'apparition au scroll
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-section').forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            sec.classList.add('reveal-pending');
+          }
+          observer.observe(sec);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
